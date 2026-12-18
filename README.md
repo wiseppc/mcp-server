@@ -1,7 +1,7 @@
 # WisePPC MCP Server
 
 A remote MCP server for **Amazon Ads**, **Amazon Seller Central** and **eBay**. Connect Claude, ChatGPT, Codex,
-Grok Build or any MCP client to [WisePPC](https://wiseppc.com), and your AI agent can read your ads, profit, inventory,
+Grok Build (formerly Cursor) or any MCP client to [WisePPC](https://wiseppc.com), and your AI agent can read your ads, profit, inventory,
 listings and Brand Analytics, and propose changes that a person approves in WisePPC before anything reaches the
 marketplace.
 
@@ -90,8 +90,8 @@ including the OAuth flow, webhooks and the REST API: [wiseppc.com/docs/mcp](http
 
 ## Pricing
 
-Free 30-day trial with full access, MCP included, no credit card to start. Then the Founders plan: $45 a month plus
-1% of your Amazon PPC ad spend ($45 flat if you don't advertise). Current pricing:
+Founders plan: $45 a month plus 1% of Amazon PPC ad spend ($45 flat with no ad spend). 30-day free trial with full
+access, MCP included: no card needed for the trial, nothing charged until your trial ends. Current pricing:
 [wiseppc.com/pricing](https://wiseppc.com/pricing/).
 
 ## Support and legal
