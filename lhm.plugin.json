@@ -1,7 +1,7 @@
 {
   "identifier": "wiseppc-mcp-server",
   "name": "WisePPC",
-  "version": "4.33.0",
+  "version": "5.3.0",
   "description": "Amazon Ads, Seller Central and eBay for your AI: listings, ads, profit, inventory and search terms.",
   "category": "business",
   "tags": [
@@ -145,7 +145,7 @@
     },
     {
       "name": "submit_mutation",
-      "description": "Submit Ads, SP listing or eBay changes. Key grants choose review or direct execution. Required: idempotencyKey + operation/request (or actionType). Details: describe(kind=\"tools\", id=\"submit_mutation\").",
+      "description": "Submit Ads, SP listing, eBay or Walmart changes. Grants set review or direct. describe(kind=\"tools\", id=\"submit_mutation\").",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -204,10 +204,12 @@
             "type": "object"
           },
           "rationale": {
-            "type": "string"
+            "type": "string",
+            "description": "One plain sentence in seller terms on what changes and why. Card shows 280 chars."
           },
           "rationaleDetails": {
-            "type": "string"
+            "type": "string",
+            "description": "Markdown bullets, tables or bold labels. Max 8000. No session IDs, file paths or internal rules. (writing_rationale)"
           },
           "contextSnapshot": {
             "type": "object",
@@ -218,10 +220,11 @@
           },
           "request": {
             "type": "object",
-            "description": "Payload; see describe(kind='operations')."
+            "description": "Ads profile_id. preview=true for previewable_operations."
           },
           "metadata": {
-            "type": "object"
+            "type": "object",
+            "description": "rationale alias. Conflicts rejected."
           },
           "agent_name": {
             "type": "string",
@@ -251,7 +254,7 @@
     },
     {
       "name": "get_mutations",
-      "description": "Status of submit_mutation changes (pending, executed, failed, canceled): list, one by mutationId, or waitSeconds long-poll. Details: describe(kind=\"tools\", id=\"get_mutations\").",
+      "description": "Status of submit_mutation. List, mutationId or waitSeconds long-poll. describe(kind=\"tools\", id=\"get_mutations\").",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -356,7 +359,7 @@
     },
     {
       "name": "update_mutation",
-      "description": "Cancel a pending mutation (action=cancel) or post a comment (action=comment). Required: mutationId, action. Details: describe(kind=\"tools\", id=\"update_mutation\").",
+      "description": "Can cancel pending changes or comment. describe(kind=\"tools\", id=\"update_mutation\").",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -378,7 +381,8 @@
             "type": "string"
           },
           "body": {
-            "type": "string"
+            "type": "string",
+            "description": "Markdown, max 500."
           }
         },
         "required": [
@@ -456,7 +460,7 @@
     },
     {
       "name": "query",
-      "description": "Structured analytics query (Amazon, eBay): fields and metrics by name, no SQL; ratios and period comparison built in. Required: dataset. Details: describe(kind=\"tools\", id=\"query\").",
+      "description": "Structured analytics query (Amazon, eBay, Walmart): fields and metrics by name, no SQL; ratios and period comparison built in. Required: dataset. Details: describe(kind=\"tools\", id=\"query\").",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -522,8 +526,25 @@
           "sort": {
             "type": "array",
             "items": {
-              "type": "object"
-            }
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "dir": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "field"
+              ],
+              "additionalProperties": false
+            },
+            "description": "dir defaults to desc."
           },
           "limit": {
             "type": [
@@ -595,7 +616,7 @@
     },
     {
       "name": "run_sql",
-      "description": "Raw SELECT SQL (ClickHouse) on tables: joins, ranking inside a group, shares, your own arithmetic. Time-series scans need a literal lower date bound; safe division: `nullIf(x,0)`. Required: sql (+ target). Details: describe(kind=\"tools\", id=\"run_sql\").",
+      "description": "ClickHouse SELECTs for joins, ranking, shares and math. Time-series scans need a literal lower date bound. ads_olap time_granularity supports daily (190d max) and weekly/monthly for longer windows. Safe division with `nullIf(x,0)`. Details: describe(kind=\"tools\", id=\"run_sql\").",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -720,7 +741,8 @@
             "enum": [
               "amazon_ads",
               "amazon_sp",
-              "ebay"
+              "ebay",
+              "walmart"
             ]
           },
           "destinationId": {
@@ -1430,7 +1452,7 @@
     },
     {
       "name": "get_personal_data",
-      "description": "Buyer/customer personal data (personal-data opt-in; access-logged). eBay: orders/messages. Required: record. Details: describe(kind=\"tools\", id=\"get_personal_data\").",
+      "description": "Buyer/customer personal data (personal-data opt-in; access-logged). eBay: orders/messages. Walmart: orders/returns. Required: record. Details: describe(kind=\"tools\", id=\"get_personal_data\").",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1441,9 +1463,10 @@
             "type": "string",
             "enum": [
               "orders",
-              "messages"
+              "messages",
+              "returns"
             ],
-            "description": "ebay: orders|messages."
+            "description": "ebay: orders|messages; walmart: orders|returns."
           },
           "window_days": {
             "type": [
@@ -1509,6 +1532,12 @@
           },
           "q": {
             "type": "string"
+          },
+          "return_order_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
@@ -1587,7 +1616,7 @@
         "properties": {
           "target": {
             "type": "string",
-            "description": "amazon_sp:<seller>:<marketplace>."
+            "description": "amazon_sp:<seller>:<marketplace>; walmart.*: walmart:<account>."
           },
           "eventType": {
             "type": "string",
@@ -1607,7 +1636,26 @@
               "order.buyer_requested_change_observed",
               "order.delivery_tip_change_observed",
               "order.pre_fulfillment_status_change_observed",
-              "order.status_change_observed"
+              "order.status_change_observed",
+              "walmart.growth.recommendations_published",
+              "walmart.inventory.out_of_stock",
+              "walmart.notification.received",
+              "walmart.offer.published",
+              "walmart.offer.unpublished",
+              "walmart.order.cancel_requested",
+              "walmart.order.created",
+              "walmart.order.driver_status_changed",
+              "walmart.order.line_auto_cancelled",
+              "walmart.order.updated",
+              "walmart.performance.alarms",
+              "walmart.performance.notification",
+              "walmart.performance.report",
+              "walmart.performance.urgent",
+              "walmart.price.buy_box_changed",
+              "walmart.report.status_changed",
+              "walmart.return.created",
+              "walmart.return.delivered",
+              "walmart.return.invoiced"
             ]
           },
           "eventTypes": {
@@ -1653,7 +1701,7 @@
     },
     {
       "name": "report_feedback",
-      "description": "Report a bug, missing data, unclear error or idea to WisePPC. Required: text. Details: describe(kind=\"tools\", id=\"report_feedback\").",
+      "description": "Logs a note to the WisePPC team for a bug, missing data, unclear error or idea. Changes no marketplace or account data. Required: text. Details: describe(kind=\"tools\", id=\"report_feedback\").",
       "inputSchema": {
         "type": "object",
         "properties": {
