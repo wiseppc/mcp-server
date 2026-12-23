@@ -1,6 +1,6 @@
 # WisePPC MCP Server
 
-A remote MCP server for **Amazon Ads**, **Amazon Seller Central** and **eBay**. Connect Claude, ChatGPT, Codex,
+A remote MCP server for **Amazon Ads**, **Amazon Seller Central**, **eBay** and **Walmart** (US). Connect Claude, ChatGPT, Codex,
 Grok Build (formerly Cursor) or any MCP client to [WisePPC](https://wiseppc.com), and your AI agent can read your ads, profit, inventory,
 listings and Brand Analytics, and propose changes that a person approves in WisePPC before anything reaches the
 marketplace.
@@ -22,10 +22,13 @@ This repository is documentation only. The server is operated by WisePPC; its so
   listings, A+ Content and Brand Story, Brand Store pages, AWD orders and Multi-Channel Fulfillment cancels.
 - **eBay:** Promoted Listings, listings, traffic, orders, finances, post-order cases and buyer messages. Changes
   to Promoted Listings and listings, and replies to buyer messages.
+- **Walmart (US):** items and listing quality, item performance, inventory, orders, returns, cancellations, seller
+  performance, search insights and pricing incentives. Changes to items, prices, inventory, lag times, orders and
+  returns. Walmart advertising, WFS inbound shipments and shipping labels are not included.
 - **Your settings:** AI Preferences, Target ACOS and unit economics, search-term rank tracking, and event
   subscriptions.
 
-Shopify and Walmart are next.
+Shopify is next.
 
 ## Connect
 
@@ -49,13 +52,13 @@ Permissions live on the connection or API key, and an owner or admin manages the
 Integration → Connections & Permissions**. Changes apply on the next request.
 
 - **Reads:** every read-only dataset is available for the accounts and marketplaces the connection selects.
-- **Personal data** (a buyer's or customer's name, email, phone, address or identifying ID) is the one opt-in. An
-  owner or admin turns it on or off per connection or key.
+- **Personal data** (a buyer's or customer's name, email, phone, address or identifying ID) has its own
+  switch. It starts on when an owner or admin signs in, and off for other members' sign-ins and for new API keys. An
+  owner or admin can turn it on or off per connection or key.
 - **Writes are Gated by default:** your agent proposes a change, and a person signed in to WisePPC approves it in
-  **AI Integration → AI Actions** before it runs. An owner or admin can set any operation to **Direct** (runs
-  without waiting) or **Off**, per account and marketplace. Some operations, such as archiving Amazon Ads
-  campaigns, deleting a listing and publishing a Brand Store page, always wait for a person. An agent can never
-  approve a change.
+  **AI Integration → AI Actions** before it runs. An owner or admin can set an operation to **Direct** (runs
+  without waiting) or **Off**, per account and marketplace. Deleting (archiving) Amazon Ads campaigns, ad groups,
+  ads and targets can never be set to Direct: it always waits for a person. An agent can never approve a change.
 - **Dry run:** many operations accept `request.preview: true`. WisePPC checks the permission and the request and
   queues nothing.
 - **Revoke** a connection or key at any time in WisePPC; it stops working on the very next request.
@@ -76,7 +79,7 @@ The full list of changes an AI agent can make, with which ones can be Direct and
 | `get_marketplace_data` | Listings, A+ Content, fee estimates, orders, AWD and other marketplace records. |
 | `get_history` | Observed changes to a listing or catalog item over time. |
 | `get_events` | Event history: listing, catalog, order and change-status events. |
-| `get_personal_data` | Buyer and customer contact fields, only when the personal-data opt-in is on. |
+| `get_personal_data` | Buyer and customer contact fields, only when personal data is on for the connection. |
 | `get_bp_data` | Saved AI Preferences and Target ACOS settings. |
 | `set_bp_data` | Save preferences, Target ACOS and unit economics, event subscriptions and tracked search terms. |
 | `submit_mutation` | Propose a change. It runs as the connection's permission decides: Gated, Direct or Off. |
