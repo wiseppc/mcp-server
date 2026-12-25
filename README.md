@@ -1,9 +1,8 @@
 # WisePPC MCP Server
 
-A remote MCP server for **Amazon Ads**, **Amazon Seller Central**, **eBay** and **Walmart** (US). Connect Claude, ChatGPT, Codex,
-Grok Build (formerly Cursor) or any MCP client to [WisePPC](https://wiseppc.com), and your AI agent can read your ads, profit, inventory,
-listings and Brand Analytics, and propose changes that a person approves in WisePPC before anything reaches the
-marketplace.
+A remote MCP server for **Amazon Ads**, **Amazon Seller Central**, **eBay** and **Walmart** (US). Connect Claude, Grok,
+ChatGPT or any MCP client to [WisePPC](https://wiseppc.com), and your AI agent can read your ads, profit, inventory,
+listings and Brand Analytics, and propose changes that by default wait for a person's approval in WisePPC.
 
 - **Endpoint:** `https://mcp.wiseppc.com/mcp` (Streamable HTTP)
 - **Sign-in:** OAuth 2.1 with PKCE using your WisePPC account, or a scoped WisePPC API key for headless agents
@@ -38,9 +37,14 @@ Full setup for each client: [wiseppc.com/mcp/#connect](https://wiseppc.com/mcp/#
 |---|---|
 | Claude.ai, Claude Desktop | Find WisePPC in Claude's connector directory and click **Connect**, or add a custom connector with `https://mcp.wiseppc.com/mcp`. |
 | Claude Code | Install the plugin: `/plugin marketplace add wiseppc/claude-code-plugin`, then `/plugin install wiseppc@wiseppc`. Or: `claude mcp add --transport http wiseppc https://mcp.wiseppc.com/mcp`. Then open `/mcp`, choose `wiseppc` and **Authenticate**. |
-| ChatGPT | Turn on developer mode under **Settings → Apps → Advanced settings**, create an app with `https://mcp.wiseppc.com/mcp`, and approve the WisePPC sign-in. |
+| Grok Bot | Create a scoped API key in WisePPC, then add `https://mcp.wiseppc.com/mcp` in Grok Bot with the header `Authorization: Bearer <your WisePPC API key>`. |
+| Grok Build (formerly Cursor) | Add `{ "mcpServers": { "wiseppc": { "url": "https://mcp.wiseppc.com/mcp" } } }` to `~/.cursor/mcp.json` and sign in from the MCP settings. |
+| ChatGPT, custom connection | Reads and proposes changes. In ChatGPT on the web, open **Plugins → Add → Add custom MCP server**. Enter a name and `https://mcp.wiseppc.com/mcp`, choose **OAuth**, accept the risk notice, click **Create as a plugin**, then continue to the WisePPC sign-in and approve it. |
+| ChatGPT, WisePPC app | Connect the [WisePPC app](https://chatgpt.com/plugins/plugin_asdk_app_6b1edc53a6e481918a8f6f7db05caec5). It reads Amazon data and can draft a change as text, but can't send the change to WisePPC. |
 | Codex | `codex mcp add wiseppc --url https://mcp.wiseppc.com/mcp` |
-| Grok Build (formerly Cursor) and other MCP clients | Add `{ "mcpServers": { "wiseppc": { "url": "https://mcp.wiseppc.com/mcp" } } }` to the client's MCP config (Grok Build: `~/.cursor/mcp.json`) and sign in from its MCP settings. |
+| Google Antigravity | Add `{ "mcpServers": { "wiseppc": { "url": "https://mcp.wiseppc.com/mcp" } } }` to `~/.gemini/config/mcp_config.json` and sign in from its MCP settings. |
+| Gemini CLI | `gemini mcp add --scope project --transport http wiseppc https://mcp.wiseppc.com/mcp`. Gemini CLI needs a paid Gemini API key or a Gemini Code Assist Standard or Enterprise license; with a personal Google account, use Antigravity. |
+| Other MCP clients | Add `{ "mcpServers": { "wiseppc": { "url": "https://mcp.wiseppc.com/mcp" } } }` to the client's MCP config and sign in from its MCP settings. |
 | Headless agents, n8n, scripts | An owner or admin creates a scoped API key in WisePPC under **AI Integration → Connections & Permissions**. Send it as `Authorization: Bearer <your WisePPC API key>`. |
 
 When you sign in, you choose one WisePPC business and approve the connection in your browser. The AI client never
