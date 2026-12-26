@@ -6,8 +6,8 @@ target, advertised product, placement and search term together in one view (up t
 metrics), weighed against net SKU profit (with your product costs), FBA and AWD stock cover, Brand Analytics and
 16-marketplace Top Search Terms (available right away while your own Amazon data is still loading) — then propose ads,
 listing, A+ Content (with Brand Registry), AWD, eBay and Walmart changes. Changes start Gated on WisePPC's server, and
-gated changes wait for a person's approval (the listed ChatGPT app is read-only today; custom MCP connections support
-gated changes). Free 30-day trial, no credit card needed; Founders plan $45/month + 1% of Amazon PPC ad spend ($45 flat
+gated changes wait for a person's approval (the listed ChatGPT app, also used in Codex, can propose Amazon Ads changes;
+custom MCP connections can propose every change WisePPC supports). Free 30-day trial, no credit card needed; Founders plan $45/month + 1% of Amazon PPC ad spend ($45 flat
 with no ad spend).
 
 - **Endpoint:** `https://mcp.wiseppc.com/mcp` (Streamable HTTP)
@@ -49,7 +49,7 @@ Full setup for each client: [wiseppc.com/mcp/#connect](https://wiseppc.com/mcp/#
 | Grok Bot | Create a scoped API key in WisePPC, then add `https://mcp.wiseppc.com/mcp` in Grok Bot with the header `Authorization: Bearer <your WisePPC API key>`. |
 | Grok Build (formerly Cursor) | Add `{ "mcpServers": { "wiseppc": { "url": "https://mcp.wiseppc.com/mcp" } } }` to `~/.cursor/mcp.json` and sign in from the MCP settings. |
 | ChatGPT, custom connection | Reads and proposes changes. In ChatGPT on the web, open **Plugins → Add → Add custom MCP server**. Enter a name and `https://mcp.wiseppc.com/mcp`, choose **OAuth**, accept the risk notice, click **Create as a plugin**, then continue to the WisePPC sign-in and approve it. |
-| ChatGPT, WisePPC app | Connect the [WisePPC app](https://chatgpt.com/plugins/plugin_asdk_app_6b1edc53a6e481918a8f6f7db05caec5). It reads Amazon data and can draft a change as text, but can't send the change to WisePPC. |
+| ChatGPT, WisePPC app (also used by Codex) | Connect the [WisePPC app](https://chatgpt.com/plugins/plugin_asdk_app_6b1edc53a6e481918a8f6f7db05caec5). It reads your connected Amazon data and can request Amazon Ads changes (pause or enable, bids, daily campaign budgets, keywords and negative keywords); by default a person approves each request in WisePPC before it reaches Amazon. For listing, product cost and other changes, use the custom connection above. |
 | Codex | `codex mcp add wiseppc --url https://mcp.wiseppc.com/mcp` |
 | Google Antigravity | Add `{ "mcpServers": { "wiseppc": { "url": "https://mcp.wiseppc.com/mcp" } } }` to `~/.gemini/config/mcp_config.json` and sign in from its MCP settings. |
 | Gemini CLI | `gemini mcp add --scope project --transport http wiseppc https://mcp.wiseppc.com/mcp`. Gemini CLI needs a paid Gemini API key or a Gemini Code Assist Standard or Enterprise license; with a personal Google account, use Antigravity. |
