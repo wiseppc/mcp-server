@@ -1,8 +1,14 @@
 # WisePPC MCP Server
 
-A remote MCP server for **Amazon Ads**, **Amazon Seller Central**, **eBay** and **Walmart** (US). Connect Claude, Grok,
-ChatGPT or any MCP client to [WisePPC](https://wiseppc.com), and your AI agent can read your ads, profit, inventory,
-listings and Brand Analytics, and propose changes that by default wait for a person's approval in WisePPC.
+Remote MCP server for **Amazon Ads**, **Amazon Seller Central**, **eBay** and **Walmart (US)**. Connect Claude, Grok Bot,
+Grok Build, ChatGPT, Codex, Google Antigravity or any MCP client to [WisePPC](https://wiseppc.com) to see PPC results by
+target, advertised product, placement and search term together in one view (up to 24 months daily, plus recent hourly
+metrics), weighed against net SKU profit (with your product costs), FBA and AWD stock cover, Brand Analytics and
+16-marketplace Top Search Terms (available right away while your own Amazon data is still loading) — then propose ads,
+listing, A+ Content (with Brand Registry), AWD, eBay and Walmart changes. Changes start Gated on WisePPC's server, and
+gated changes wait for a person's approval (the listed ChatGPT app is read-only today; custom MCP connections support
+gated changes). Free 30-day trial, no credit card needed; Founders plan $45/month + 1% of Amazon PPC ad spend ($45 flat
+with no ad spend).
 
 - **Endpoint:** `https://mcp.wiseppc.com/mcp` (Streamable HTTP)
 - **Sign-in:** OAuth 2.1 with PKCE using your WisePPC account, or a scoped WisePPC API key for headless agents
@@ -12,20 +18,23 @@ This repository is documentation only. The server is operated by WisePPC; its so
 
 ## What your agent can do
 
-- **Amazon Ads** (Sponsored Products, Sponsored Brands, Sponsored Display): about 24 months of daily history,
-  including search terms, plus hourly performance down to campaign, ad group, ad, target and placement, impression
-  share, change history and Amazon Attribution. Changes to campaigns, ad groups, ads, keywords and product targets,
-  negatives, budgets, bids, portfolios, rules and creative assets.
-- **Amazon Seller Central:** sales and traffic, SKU profit after itemized Amazon fees, COGS, payouts, inventory
-  across FBA and AWD, returns, listings and catalog health, A+ Content, Brand Store and Brand Analytics. Changes to
-  listings, A+ Content and Brand Story, Brand Store pages, AWD orders and Multi-Channel Fulfillment cancels.
+- **Amazon Ads** (Sponsored Products, Sponsored Brands, Sponsored Display): up to 24 months of daily history,
+  including search terms, broken down by target, advertised product, placement and search term together in one view,
+  plus recent hourly performance, impression share, change history and Amazon Attribution. Changes to campaigns, ad
+  groups, ads, keywords and product targets, negatives, budgets, bids, portfolios, rules and creative assets.
+- **Amazon Seller Central:** sales and traffic, net SKU profit after itemized Amazon fees, refunds, ad spend and your
+  product costs, payouts and deferred funds, inventory across FBA and AWD, returns, listings and catalog health, A+
+  Content, Brand Store, 16-marketplace Top Search Terms (available right away while your own Amazon data is still
+  loading) and Brand Analytics. Changes to listings, A+ Content (with Brand Registry), Brand Store product lists and
+  publish submissions, AWD orders and Multi-Channel Fulfillment cancels.
 - **eBay:** Promoted Listings, listings, traffic, orders, finances, post-order cases and buyer messages. Changes
   to Promoted Listings and listings, and replies to buyer messages.
 - **Walmart (US):** items and listing quality, item performance, inventory, orders, returns, cancellations, seller
-  performance, search insights and pricing incentives. Changes to items, prices, inventory, lag times, orders and
-  returns. Walmart advertising, WFS inbound shipments and shipping labels are not included.
-- **Your settings:** AI Preferences, Target ACOS and unit economics, search-term rank tracking, and event
-  subscriptions.
+  performance, search insights and pricing incentives. Changes to items, prices, inventory, lag times, orders, returns
+  and Marketplace SEM (Google Shopping) campaigns. Walmart Connect ads, WFS inbound shipments and shipping labels are
+  not included.
+- **Your settings:** AI Preferences, Target ACOS and unit economics, tracking up to 500 terms in Amazon's catalog
+  search, and event subscriptions.
 
 Shopify is next.
 

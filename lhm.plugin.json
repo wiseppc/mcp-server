@@ -1,8 +1,8 @@
 {
   "identifier": "wiseppc-mcp-server",
   "name": "WisePPC",
-  "version": "5.3.0",
-  "description": "Amazon Ads, Seller Central, eBay and Walmart US for your AI: listings, orders, profit, inventory.",
+  "version": "5.7.0",
+  "description": "Amazon Ads, Seller Central, eBay & Walmart US MCP: profit, stock, PPC & gated changes you approve.",
   "category": "business",
   "tags": [
     "amazon",
